@@ -1,0 +1,592 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="https://www.w3.org/1999/xhtml">
+  <head>
+    <title></title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <link rel="stylesheet" href="leaflet/leaflet.css" />
+    <link rel="stylesheet" href="css/leaflet-search.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .maptest {
+        border-radius: 0.125em;
+        border: 2px solid #1978cf;
+        box-shadow: 0 0 8px #999;
+        width: 500px;
+        height: 500px;
+      }
+      .maptest_wrap {
+        float: left;
+        margin: 10px;
+      }
+      h4 {
+        margin: 0;
+      }
+    </style>
+  </head>
+
+  <body>
+    <script src="js/jquery-1.7.2.min.js"></script>
+    <script src="leaflet/leaflet.js"></script>
+    <script src="js/leaflet-search.js"></script>
+
+    <div style="display: block" class="maptest_wrap">
+      <!--  input type = "submit" onclick="markerDelAgain()" value="Remove" /-->
+
+      <div id="mapDiv">
+        <input
+          type="text"
+          onfocus="clearZipCode()"
+          name="zipper"
+          id="zipper"
+          value="Enter a Zip Code"
+        />
+        <input value="submit" type="submit" onclick="zipCodeSubmitted()" />
+        <div id="map_simple" class="maptest"></div>
+      </div>
+      <div style="display: none" id="submissionDiv">
+        <div class="ss-form" id="studentform">
+          <form
+            action="https://docs.google.com/forms/d/132w9huaITwgGBhr4TjOSWLp3TtriSCuuvkSYYNbjzVY/formResponse?pli=1"
+            method="post"
+            id="ss-form"
+          >
+            <ol style="padding-left: 0">
+              <div>
+                <div dir="ltr">
+                  <div>
+                    <label style="display: none" for="entry_207058533">
+                      <div class="ss-q-title">School Name</div>
+                      <div class="ss-q-help ss-secondary-text" dir="ltr"></div>
+                    </label>
+                    <input
+                      type="hidden"
+                      name="entry.207058533"
+                      value=""
+                      class="ss-q-short"
+                      id="entry_207058533"
+                      dir="auto"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div dir="ltr">
+                  <div>
+                    <label style="display: none" for="siteEmailAddress">
+                      <div class="ss-q-title">School Email Address</div>
+                      <div class="ss-q-help ss-secondary-text" dir="ltr"></div>
+                    </label>
+                    <input
+                      type="hidden"
+                      name="siteEmailAddress"
+                      value="nositeEmailAddress@hookstream.net"
+                      class="ss-q-short"
+                      id="siteEmailAddress"
+                      dir="auto"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div dir="ltr">
+                  <div>
+                    <label for="entry_489286197">
+                      <div class="ss-q-title">First Name</div>
+                      <div class="ss-q-help ss-secondary-text" dir="ltr"></div>
+                    </label>
+                    <input
+                      type="text"
+                      name="entry.489286197"
+                      value=""
+                      class="ss-q-short"
+                      id="entry_489286197"
+                      dir="auto"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div dir="ltr">
+                  <div>
+                    <label for="entry_1100881800">
+                      <div class="ss-q-title">Last Name</div>
+                      <div class="ss-q-help ss-secondary-text" dir="ltr"></div>
+                    </label>
+                    <input
+                      type="text"
+                      name="entry.1100881800"
+                      value=""
+                      class="ss-q-short"
+                      id="entry_1100881800"
+                      dir="auto"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div dir="ltr">
+                  <div>
+                    <label for="entry_1831305765">
+                      <div class="ss-q-title">Telephone</div>
+                      <div class="ss-q-help ss-secondary-text" dir="ltr"></div>
+                    </label>
+                    <input
+                      type="text"
+                      name="entry.1831305765"
+                      value=""
+                      class="ss-q-short"
+                      id="entry_1831305765"
+                      dir="auto"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div dir="ltr">
+                  <div>
+                    <label for="entry_1760473266">
+                      <div class="ss-q-title">Email</div>
+                      <div class="ss-q-help ss-secondary-text" dir="ltr"></div>
+                    </label>
+                    <input
+                      type="text"
+                      name="entry.1760473266"
+                      value=""
+                      class="ss-q-short"
+                      id="entry_1760473266"
+                      dir="auto"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div dir="ltr">
+                  <div>
+                    <label for="entry_585322055">
+                      <div class="ss-q-title">Facebook</div>
+                      <div class="ss-q-help ss-secondary-text" dir="ltr"></div>
+                    </label>
+                    <input
+                      type="text"
+                      name="entry.585322055"
+                      value=""
+                      class="ss-q-short"
+                      id="entry_585322055"
+                      dir="auto"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div dir="ltr">
+                  <div>
+                    <label for="entry_263215856">
+                      <div class="ss-q-title">Address1</div>
+                      <div class="ss-q-help ss-secondary-text" dir="ltr"></div>
+                    </label>
+                    <input
+                      type="text"
+                      name="entry.263215856"
+                      value=""
+                      class="ss-q-short"
+                      id="entry_263215856"
+                      dir="auto"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div dir="ltr">
+                  <div>
+                    <label for="entry_779130474">
+                      <div class="ss-q-title">Address2</div>
+                      <div class="ss-q-help ss-secondary-text" dir="ltr"></div>
+                    </label>
+                    <input
+                      type="text"
+                      name="entry.779130474"
+                      value=""
+                      class="ss-q-short"
+                      id="entry_779130474"
+                      dir="auto"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div dir="ltr">
+                  <div>
+                    <label for="entry_453905957">
+                      <div class="ss-q-title">Zipcode</div>
+                      <div class="ss-q-help ss-secondary-text" dir="ltr"></div>
+                    </label>
+                    <input
+                      type="text"
+                      name="entry.453905957"
+                      value=""
+                      class="ss-q-short"
+                      id="entry_453905957"
+                      dir="auto"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div dir="ltr">
+                  <div>
+                    <label for="entry_30442676">
+                      <div class="ss-q-title">State</div>
+                      <div class="ss-q-help ss-secondary-text" dir="ltr"></div>
+                    </label>
+                    <input
+                      type="text"
+                      name="entry.30442676"
+                      value=""
+                      class="ss-q-short"
+                      id="entry_30442676"
+                      dir="auto"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div dir="ltr">
+                  <div>
+                    <label for="entry_1885403767">
+                      <div class="ss-q-title">City</div>
+                      <div class="ss-q-help ss-secondary-text" dir="ltr"></div>
+                    </label>
+                    <input
+                      type="text"
+                      name="entry.1885403767"
+                      value=""
+                      class="ss-q-short"
+                      id="entry_1885403767"
+                      dir="auto"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div dir="ltr">
+                  <div>
+                    <label for="entry_1154026550">
+                      <div class="ss-q-title">Additional</div>
+                      <div class="ss-q-help ss-secondary-text" dir="ltr"></div>
+                    </label>
+                    <input
+                      type="text"
+                      name="entry.1154026550"
+                      value=""
+                      class="ss-q-short"
+                      id="entry_1154026550"
+                      dir="auto"
+                    />
+                  </div>
+                </div>
+              </div>
+              <input type="hidden" name="draftResponse" value="[]" />
+              <input type="hidden" name="pageHistory" value="0" />
+              <div class="ss-item ss-navigate">
+                <div
+                  id="navigation-buttons"
+                  dir="ltr"
+                  style="display: inline-block"
+                >
+                  <!--  <input type="submit" name="submit" value="Submit" id="ss-submit"> -->
+                </div>
+              </div>
+            </ol>
+          </form>
+          <input
+            type="button"
+            name="StudentSubmission"
+            value="Send"
+            id="StudentSubmission"
+          />
+        </div>
+      </div>
+    </div>
+    <script>
+      var map = new L.Map("map_simple", {
+        zoom: 12,
+        center: new L.latLng([34.035724, -118.292547]),
+      }); //set center from first location
+
+      map.addLayer(
+        new L.TileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"),
+      ); //base layer
+    </script>
+
+    <div style="display: none" class="maptest_wrap">
+      <h4>
+        Click on the Magnifying Glass and Enter a Zip Code to Find a New School
+        Site
+      </h4>
+      <div id="map_ajaxbulk" class="maptest"></div>
+      <script>
+        /*
+	var map = new L.Map('map_ajaxbulk', {zoom: 14, center: new L.latLng([34.035698,-118.235685]) });
+	map.addLayer(new L.TileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'));	//base layer
+//https://localhost/workspaces-php/gradsource-json-generator/jsonArray.php
+//	map.addControl( new L.Control.Search({ url: 'search.php?cities=1&q={s}', text:'Enter Zip Code...', markerLocation: true }) );
+	map.addControl( new L.Control.Search({ url: 'https://gradsource.org/gradsource-json-generator/jsonArray.php?cities=1&q={s}', text:'Enter Zip Code...', markerLocation: true }) );
+*/
+      </script>
+    </div>
+
+    <script>
+      if (!window.console) console = { log: function () {} };
+
+      /*Going through these marker-items again removing them*/
+      function markerDelAgain() {}
+
+      function clearZipCode() {
+        document.getElementById("zipper").value = "";
+      }
+      function zipCodeSubmitted() {
+        var theZipper = document.getElementById("zipper").value.substring(0, 5);
+        document.getElementById("zipper").value = theZipper;
+        //alert(theZipper);
+
+        (function () {
+          var gradJSON =
+            "https://gradsource.org/gradsource-json-generator/jsonArray.php";
+          $.getJSON(gradJSON, {
+            cities: "1",
+            q: theZipper,
+            dataType: "json",
+          }).done(function (data) {
+            //console.log(data[0].loc);
+
+            //[34.035724, -118.392547]
+            //var map = new L.Map('map_simple', {zoom: 13, center: new L.latLng(data[0].loc) });	//set center from first location
+
+            map.addLayer(
+              new L.TileLayer(
+                "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+              ),
+            ); //base layer
+
+            //console.log("markersLayer.length " + markersLayer.length);
+
+            if (markersLayer) {
+              map.removeLayer(markersLayer);
+            }
+
+            var markersLayer = new L.LayerGroup(); //layer contain searched elements
+
+            map.addLayer(markersLayer);
+
+            //dont need the search magnifying glass
+            //map.addControl( new L.Control.Search({layer: markersLayer}) );  //inizialize search control
+
+            ////////////populate map with markers from sample data
+            for (i in data) {
+              //console.log(data[i].title);  // the name of the marker
+              //console.log(data[i].loc);    //the latitude and longitude of the marker
+              var title = data[i].title, //value searched
+                loc = data[i].loc, //position found
+                tel = data[i].Telephone, //telephone number found
+                contact =
+                  data[i].ReferralContactFirstName +
+                  " " +
+                  data[i].ReferralContactLastName, //position found
+                address = data[i].Address, //Address found
+                theID = data[i].id, //id found
+                schoolEmail = escape(data[i].ReferralContactEmail), //id found
+                website = data[i].Website, //Address found
+                zipinfo = data[i].City + ", CA " + data[i].ZipCode, //position found
+                marker = new L.Marker(new L.latLng(loc), { title: title }); //se property searched
+
+              marker.bindPopup(
+                '<font color="#000000"><img src="star.png" border="0" /><img src="star.png" border="0" /><img src="star.png" border="0" /><img src="star.png" border="0" />&nbsp;' +
+                  title +
+                  '<br /><a href="tel:' +
+                  tel +
+                  '">' +
+                  tel +
+                  "</a> <br />" +
+                  address +
+                  " <br />   " +
+                  zipinfo +
+                  " <br />   " +
+                  contact +
+                  ' <br /> <a target="_blank" href="' +
+                  website +
+                  '">' +
+                  website +
+                  '</a> <br /> <a href="#" onclick="submitTheForm(' +
+                  theID +
+                  ",'" +
+                  schoolEmail +
+                  "')\">Contact now</a> <br /></font>",
+              );
+              markersLayer.addLayer(marker);
+            }
+          });
+        })();
+      }
+
+      /*
+	var data = [
+		{"loc":[34.0620384216,-118.264313], "title":"Belmont CAS - Branch Mid City"},
+		{"loc":[34.0398902893,-118.325171], "title":"Los Angeles Technology Center"},
+		{"loc":[34.0559768677,-118.205933], "title":"East Los Angeles OC"},
+		{"loc":[34.0682678223,-118.199768], "title":"East Los Angeles SC"},
+		{"loc":[34.1572723389,-118.264138], "title":"Harbor OC/ San Pedro SC Site"},
+		{"loc":[34.033946991,-118.234444], "title":"Metropolitan SC"},
+		{"loc":[34.278265,-118.457409], "title":"North Valley OC"},
+		{"loc":[34.261662,-118.428193], "title":"Pacoima SC"},
+		{"loc":[33.996318,-118.47245], "title":"Venice SC"},
+		{"loc":[33.936338,-118.25421], "title":"Maxine Waters EPC"}
+	];
+*/
+
+      function submitTheForm(schoolName, schoolEmail) {
+        $("#submissionDiv").css("display", "block");
+        $("#mapDiv").css("display", "none");
+        document.getElementById("entry_207058533").value = schoolName;
+
+        if (schoolEmail != "") {
+          document.getElementById("siteEmailAddress").value = schoolEmail;
+        } else {
+          document.getElementById("siteEmailAddress").value =
+            "schoolEmail@hookstream.net";
+        }
+      }
+
+      $("#StudentSubmission").click(function (event) {
+        //alert("something");
+
+        var liveProduction = true;
+        var wsUrl = "";
+
+        if (liveProduction) {
+          wsUrl =
+            "https://gradsource.org/gradsource-json-generator/contactus.php";
+          //wsUrl = "https://docs.google.com/forms/d/132w9huaITwgGBhr4TjOSWLp3TtriSCuuvkSYYNbjzVY/formResponse?pli=1";
+          //https://gradsource.org/gradsource-json-generator/contactus.php
+          //https://docs.google.com/forms/d/132w9huaITwgGBhr4TjOSWLp3TtriSCuuvkSYYNbjzVY/viewform?pli=1
+        } else {
+          wsUrl = "localfile.html";
+        }
+        var submissionData =
+          "entry.207058533=school&entry.489286197=first&entry.1100881800=last&entry.1831305765=tel&entry.1760473266=email&entry.585322055=face&entry.263215856=add1&entry.779130474=add2&entry.453905957=zip&entry.30442676=state&entry.1885403767=city&entry.1154026550=city&draftResponse=%5B%5D%0D%0A&pageHistory=0";
+
+        function processSuccess(data, status, req) {
+          if (status == "success") {
+            // foundPassword =   $(req.responseXML).text();
+
+            wsUrl =
+              "https://docs.google.com/forms/d/132w9huaITwgGBhr4TjOSWLp3TtriSCuuvkSYYNbjzVY/formResponse?pli=1";
+
+            $.ajax({
+              type: "POST",
+              url: wsUrl,
+              data: myaction,
+              success: processSuccess,
+              error: processError,
+            });
+          }
+        }
+
+        function processError(data, status, req) {
+          //alert(submissionData);
+          alert(
+            "Thank you for contacting us. Look forward to a call back shortly. In the meantime, feel free to look around the GradSource Facebook page.",
+          );
+          // alert("error" + wsUrl);
+          completelyEntered();
+        }
+
+        function completelyEntered() {
+          $("#submissionDiv").css("display", "none");
+          $("#mapDiv").css("display", "block");
+        }
+
+        var suffixString = "&";
+        var form = document.getElementById("ss-form" + suffixString);
+        var myaction = "";
+
+        var entry_207058533 = document.getElementById("entry_207058533");
+        var entry_489286197 = document.getElementById("entry_489286197");
+        var entry_1100881800 = document.getElementById("entry_1100881800");
+        var entry_1831305765 = document.getElementById("entry_1831305765");
+        var entry_1760473266 = document.getElementById("entry_1760473266");
+        var entry_585322055 = document.getElementById("entry_585322055");
+        var entry_263215856 = document.getElementById("entry_263215856");
+        var entry_779130474 = document.getElementById("entry_779130474");
+        var entry_453905957 = document.getElementById("entry_453905957");
+        var entry_30442676 = document.getElementById("entry_30442676");
+        var entry_1885403767 = document.getElementById("entry_1885403767");
+        var entry_1154026550 = document.getElementById("entry_1154026550");
+
+        if (entry_207058533.value) {
+          myaction +=
+            "entry.207058533=" + escape(entry_207058533.value) + suffixString;
+        }
+        if (entry_489286197.value) {
+          myaction +=
+            "entry.489286197=" + escape(entry_489286197.value) + suffixString;
+        }
+        if (entry_1100881800.value) {
+          myaction +=
+            "entry.1100881800=" + escape(entry_1100881800.value) + suffixString;
+        }
+        if (entry_1831305765.value) {
+          myaction +=
+            "entry.1831305765=" + escape(entry_1831305765.value) + suffixString;
+        }
+        if (entry_1760473266.value) {
+          myaction +=
+            "entry.1760473266=" + escape(entry_1760473266.value) + suffixString;
+        }
+        if (entry_585322055.value) {
+          myaction +=
+            "entry.585322055=" + escape(entry_585322055.value) + suffixString;
+        }
+        if (entry_263215856.value) {
+          myaction +=
+            "entry.263215856=" + escape(entry_263215856.value) + suffixString;
+        }
+        if (entry_779130474.value) {
+          myaction +=
+            "entry.779130474=" + escape(entry_779130474.value) + suffixString;
+        }
+        if (entry_453905957.value) {
+          myaction +=
+            "entry.453905957=" + escape(entry_453905957.value) + suffixString;
+        }
+        if (entry_30442676.value) {
+          myaction +=
+            "entry.30442676=" + escape(entry_30442676.value) + suffixString;
+        }
+        if (entry_1885403767.value) {
+          myaction +=
+            "entry.1885403767=" + escape(entry_1885403767.value) + suffixString;
+        }
+        if (entry_1154026550.value) {
+          myaction +=
+            "entry.1154026550=" + escape(entry_1154026550.value) + suffixString;
+        }
+        //if (siteEmailAddress.value) {myaction += "siteEmailAddress=" + escape( siteEmailAddress.value ) + suffixString ; }
+
+        myaction += "&pageHistory=0&draftResponse=[]&submit=Submit";
+        //alert(myaction);
+        //alert(submissionData);
+
+        console.log(myaction);
+        //    console.log(submissionData);
+
+        $.ajax({
+          type: "POST",
+          url: wsUrl,
+          data: myaction,
+          success: processSuccess,
+          error: processError,
+        });
+      });
+    </script>
+  </body>
+</html>
